@@ -21,17 +21,17 @@
 ## Requirements
 
 - PHP >= 8.4 (8.4, 8.5 and 8.6 are tested in CI)
-- PostgreSQL 11 - 17
+- PostgreSQL 11 - 19 (17, 18 and 19 are tested in CI)
 - `var` dir must be writeable
 - any web server
 
 ## Compatibility
 
-| Version | PHP | Framework |
-|---|---|---|
-| 2.x | ^8.4 (8.4, 8.5, 8.6) | Symfony 5.4 |
-| 1.x | ^7.4.1 | Symfony 5.4 |
-| 0.x | ^7.4.1 | Symfony 5.1 |
+| Version | PHP | Framework | PostgreSQL |
+|---|---|---|---|
+| 2.x | ^8.4 (8.4, 8.5, 8.6) | Symfony 5.4 | 11 - 19 (17, 18, 19 tested) |
+| 1.x | ^7.4.1 | Symfony 5.4 | 11 - 17 |
+| 0.x | ^7.4.1 | Symfony 5.1 | 11 - 17 |
 
 ## Documentation
 
@@ -53,7 +53,7 @@ composer install
 ```
 
 Then setup the database and the messenger transports, see [docs/v2/installation.md](docs/v2/installation.md).
-Configuration (mailer, workers, GitLab, storage) is described in [docs/v2/configuration.md](docs/v2/configuration.md).
+Configuration (database, mailer, workers, GitLab, storage) is described in [docs/v2/configuration.md](docs/v2/configuration.md).
 
 ## Support
 

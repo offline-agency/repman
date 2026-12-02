@@ -13,7 +13,7 @@
 ## Requirements
 
 - PHP >= 8.4 (8.4, 8.5 and 8.6 are tested in CI)
-- PostgreSQL 11 - 17
+- PostgreSQL 11 - 19 (17, 18 and 19 are tested in CI)
 - `var` dir must be writeable
 - any web server
 

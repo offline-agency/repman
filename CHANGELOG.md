@@ -28,7 +28,9 @@ On next release:
 - `Kernel::REPMAN_VERSION` is `2.0.0`
 
 ### Added
-- GitHub Actions: tests on PHP 8.4, 8.5 and 8.6, `composer validate --strict`, PHP-CS-Fixer (on PHP 8.4) and PHPStan (level `max`), and a `Release` workflow that tags and publishes the GitHub Release when the `CHANGELOG.md` has a new version
+- PostgreSQL 18 and 19 are tested (with 17) and supported; the README, the docs and the `.env` files say which `serverVersion` to set
+- `bin/test-database` accepts `REPMAN_TEST_PG_VERSION` to pick the PostgreSQL major version of the throwaway test database
+- GitHub Actions: tests on PHP 8.4, 8.5 and 8.6, each with PostgreSQL 17, 18 and 19, `composer validate --strict`, PHP-CS-Fixer (on PHP 8.4) and PHPStan (level `max`), and a `Release` workflow that tags and publishes the GitHub Release when the `CHANGELOG.md` has a new version
 - `compact_html` Twig filter
 
 ### Fixed
