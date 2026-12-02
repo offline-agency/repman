@@ -6,7 +6,8 @@ name: repman-test
 
 services:
   database:
-    image: postgres:17-alpine
+    # REPMAN_TEST_PG_VERSION picks the major version (17, 18 or 19 are tested in CI)
+    image: postgres:${REPMAN_TEST_PG_VERSION:-17}-alpine
     logging:
       driver: none
     environment:

@@ -11,19 +11,24 @@
 #
 # It stays up between runs; only `down` removes it. Set REPMAN_TEST_DB_PORT if
 # something already listens on 5432 - a Postgres of your own, most likely.
+# Set REPMAN_TEST_PG_VERSION (default 17) to test against another major version:
+#
+#   REPMAN_TEST_PG_VERSION=19 bin/test-database run
 
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 compose_file="$root/docker/test/docker-compose.yml"
 port="${REPMAN_TEST_DB_PORT:-5432}"
+# the PostgreSQL major version: 17, 18 or 19 are tested in CI
+export REPMAN_TEST_PG_VERSION="${REPMAN_TEST_PG_VERSION:-17}"
 
 # Exported rather than written into .env.test: this URL is only true while the
 # container is running, so anyone who runs the suites against a Postgres of their
 # own keeps the DATABASE_URL from .env. Symfony's Dotenv leaves an already-set
 # variable alone, and IntegrationTestCase::databaseUrl() falls back to getenv(),
 # so exporting it here is enough for both the console and the tests.
-export DATABASE_URL="postgresql://main:main@127.0.0.1:${port}/main?serverVersion=17&charset=utf8"
+export DATABASE_URL="postgresql://main:main@127.0.0.1:${port}/main?serverVersion=${REPMAN_TEST_PG_VERSION}&charset=utf8"
 export APP_ENV=test
 
 compose() {
