@@ -19,7 +19,7 @@ jobs:
         DATABASE_URL: "postgresql://main:main@postgresql:5432/main?serverVersion=${{ matrix.postgresql }}&charset=utf8"
     services:
       postgresql:
-        image: "postgres:${{ matrix.postgresql-version }}-alpine"
+        image: "postgres:${{ matrix.postgresql }}-alpine"
         env:
           POSTGRES_USER: main
           POSTGRES_PASSWORD: main
@@ -34,6 +34,8 @@ jobs:
           - "8.6"
         postgresql:
           - "17"
+          - "18"
+          - "19"
         include:
           - php: "8.4"
             php-version: "8.4"
@@ -41,8 +43,6 @@ jobs:
             php-version: "8.5"
           - php: "8.6"
             php-version: "8.6"
-          - postgresql: "17"
-            postgresql-version: "17"
 
     steps:
       - name: "Install OS dependencies"
