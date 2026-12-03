@@ -14,6 +14,9 @@ On next release:
 ### Changed
 - The committed `.env` was renamed to `.env.dist` and `.env` is ignored by git, so local values are no longer committed by mistake
 
+### Fixed
+- S3 storages (`storage.s3` and `storage.s3.cached`): files are written with `private` visibility instead of the flysystem-bundle default `public`, so uploads no longer send the `public-read` ACL and no longer fail with `AccessDenied` on buckets with Block Public Access enabled
+
 ## [2.0.0]
 ### Breaking changes
 - PHP 8.4 is now the minimum version (PHP 7.4 to 8.3 are no longer supported); PHP 8.4, 8.5 and 8.6 are supported and tested
