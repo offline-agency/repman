@@ -41,3 +41,6 @@ composer.phar
 /.php-cs-fixer.php
 /.php-cs-fixer.cache
 ###< php-cs-fixer/shim ###
+
+# the committed defaults are in .env.dist; a local .env must never be committed
+/.env

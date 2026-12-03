@@ -1,5 +1,9 @@
 # UPGRADE
 
+## UPGRADE FROM 2.0.0 to the next release
+
+- the committed `.env` was renamed to `.env.dist` and `.env` is now ignored by git (Symfony loads `.env.dist` when there is no `.env`); if you edited `.env` in your checkout, keep a copy before pulling, because git removes the tracked file
+
 ## UPGRADE FROM 1.x to 2.0.x
 
 - PHP 8.4 or later is required (PHP 7.4 to 8.3 are no longer supported); the `Dockerfile` is now based on
