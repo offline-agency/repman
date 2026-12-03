@@ -73,6 +73,8 @@ PROXY_DIST_DIR=var/proxy
 PACKAGES_DIST_DIR=var/repo
 ```
 
+Repman's S3 storages write with `private` visibility (every upload sends the `private` canned ACL, never a public one), and Repman serves packages itself, behind token authentication, so the bucket can keep S3 Block Public Access enabled. If the bucket's Object Ownership is set to "Bucket owner enforced" (ACLs disabled), uploads that carry an ACL can be rejected: in that case set Object Ownership to "Bucket owner preferred".
+
 #### Authentication Options
 
 **Option 1: AWS Credential Chain (Recommended for AWS/EKS)**
