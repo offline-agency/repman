@@ -10,7 +10,7 @@ Set the connection in the `DATABASE_URL` environment variable and **always inclu
 DATABASE_URL="postgresql://db_user:db_password@127.0.0.1:5432/db_name?serverVersion=19&charset=utf8"
 ```
 
-Doctrine uses `serverVersion` to pick the SQL platform, so it must not be left out when the server is newer than the version in the default `.env` file (`17`). Any major version from 12 on selects the same platform class, so there is nothing else to change when you move to a newer PostgreSQL release.
+Doctrine uses `serverVersion` to pick the SQL platform, so it must not be left out when the server is newer than the version in the default `.env.dist` file (`17`). Any major version from 12 on selects the same platform class, so there is nothing else to change when you move to a newer PostgreSQL release.
 
 Moving an existing database to another major version is a PostgreSQL operation (`pg_upgrade` or dump and restore), not something Repman does: the `docker-compose.yml` of the project keeps `postgres:17-alpine`, because a data volume created by one major version cannot be opened by another.
 

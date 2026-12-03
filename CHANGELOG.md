@@ -11,6 +11,8 @@ On next release:
 - [ ] update docker-compose.yml (image tags)
 
 ## [Unreleased]
+### Changed
+- The committed `.env` was renamed to `.env.dist` and `.env` is ignored by git, so local values are no longer committed by mistake
 
 ## [2.0.0]
 ### Breaking changes
