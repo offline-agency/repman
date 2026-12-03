@@ -9,6 +9,7 @@
   request converters become argument value resolvers (tag `controller.argument_value_resolver`, priority above `100`),
   `@IsGranted` becomes `denyAccessUnlessGranted()` and `@Cache(public=false)` becomes `$response->setPrivate()`
 - `doctrine/annotations` is now required explicitly and `twig/twig` 3.9 or later is required (the `spaceless` filter was replaced by `compact_html`)
+- the committed `.env` was renamed to `.env.dist` and `.env` is now ignored by git (Symfony loads `.env.dist` when there is no `.env`); if you edited `.env` in your checkout, keep a copy before pulling, because git removes the tracked file
 - no database migration was added
 
 More details in [docs/v2/upgrading.md](docs/v2/upgrading.md)

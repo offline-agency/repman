@@ -20,6 +20,8 @@ cd repman
 composer install
 ```
 
+The default values of the environment variables are in the committed `.env.dist`, which Symfony loads when there is no `.env`. To change them, copy it to `.env` (ignored by git) or create `.env.local`.
+
 Setup database:
 
 ```

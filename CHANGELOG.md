@@ -26,6 +26,7 @@ On next release:
 - The `Dockerfile`, the Buddy pipelines and the Ansible `php` role use PHP 8.4
 - Documentation is split by major version in `docs/` (current: [docs/v2](docs/v2/index.md)) and the README has a compatibility table
 - `Kernel::REPMAN_VERSION` is `2.0.0`
+- The committed `.env` was renamed to `.env.dist` and `.env` is ignored by git, so local values are no longer committed by mistake
 
 ### Added
 - PostgreSQL 18 and 19 are tested (with 17) and supported; the README, the docs and the `.env` files say which `serverVersion` to set
