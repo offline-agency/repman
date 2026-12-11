@@ -82,7 +82,13 @@ final class GitHubController extends OAuthController
             $request,
             OAuthToken::TYPE_GITHUB,
             function (): AccessToken {
-                return $this->oauth->getClient('github')->getAccessToken();
+                return $this->oauth->getClient('github')->getAccessToken([
+                    'redirect_uri' => $this->generateUrl(
+                        'package_github_check',
+                        [],
+                        UrlGeneratorInterface::ABSOLUTE_URL
+                    ),
+                ]);
             },
             'organization_package_new'
         );
